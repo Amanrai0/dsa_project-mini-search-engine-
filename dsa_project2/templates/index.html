@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Search Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Mini Search Engine 🔎</h1>
+
+    <!-- CRAWLER SECTION -->
+
+    <h2>🌐 Crawl Website</h2>
+
+    <form method="POST">
+        <input type="hidden" name="action" value="crawl">
+
+        <input type="text" name="start_url" placeholder="Enter start URL" required>
+        <input type="text" name="keywords" placeholder="Keywords (comma separated)" required>
+
+        <button type="submit">Crawl</button>
+    </form>
+
+    <p style="color:green;">{{ message }}</p>
+
+    <hr>
+
+    <!-- SEARCH SECTION -->
+
+    <h2>🔎 Search</h2>
+
+    <form method="POST">
+        <input type="hidden" name="action" value="search">
+
+        <input type="text" name="query" placeholder="Enter search query" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <hr>
+
+    {% for r in results %}
+        <div class="result">
+            <h3>{{ r.title }}</h3>
+            <a href="{{ r.url }}" target="_blank">{{ r.url }}</a>
+            <p><b>Score:</b> {{ r.score }}</p>
+            <p>{{ r.snippet }}</p>
+        </div>
+        <hr>
+    {% endfor %}
+
+</body>
+</html>
